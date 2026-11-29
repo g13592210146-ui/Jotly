@@ -369,7 +369,7 @@ final class BirthdaySystemCoordinator {
         }
 
         JotlyLog.tool.info(
-            "Reminder saved title=\(title, privacy: .public), due=\(DateFormatting.dateTimeString(from: dueDate), privacy: .public), components=\(String(describing: dueComponents), privacy: .public), id=\(reminder.calendarItemIdentifier, privacy: .public)"
+            "Reminder saved title=\(title, privacy: .private), due=\(DateFormatting.dateTimeString(from: dueDate), privacy: .public), components=\(String(describing: dueComponents), privacy: .public), id=\(reminder.calendarItemIdentifier, privacy: .public)"
         )
         return reminder.calendarItemIdentifier
     }
@@ -442,7 +442,7 @@ final class BirthdaySystemCoordinator {
         }
 
         JotlyLog.tool.info(
-            "Reminder saved title=\(title, privacy: .public), due=\(DateFormatting.dateTimeString(from: dueDate), privacy: .public), components=\(String(describing: dueComponents), privacy: .public), repeat=\(repeatRule, privacy: .public), id=\(reminder.calendarItemIdentifier, privacy: .public)"
+            "Reminder saved title=\(title, privacy: .private), due=\(DateFormatting.dateTimeString(from: dueDate), privacy: .public), components=\(String(describing: dueComponents), privacy: .public), repeat=\(repeatRule, privacy: .public), id=\(reminder.calendarItemIdentifier, privacy: .public)"
         )
         return reminder.calendarItemIdentifier
     }

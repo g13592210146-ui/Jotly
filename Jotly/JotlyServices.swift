@@ -395,7 +395,7 @@ final class SpeechService {
                 for try await result in transcriber.results {
                     let text = String(result.text.characters)
                     let isFinal = result.isFinal
-                    print("[SpeechService] 收到转写文字: '\(text)', isFinal: \(isFinal)")
+                    print("[SpeechService] 收到转写文字 length=\(text.count), isFinal: \(isFinal)")
                     
                     if !text.isEmpty {
                         self.markTranscriptReceived()
@@ -463,7 +463,7 @@ final class SpeechService {
             if let result {
                 Task { @MainActor in
                     let text = result.bestTranscription.formattedString
-                    print("[SpeechService] [Legacy] 收到转写文字: '\(text)', isFinal: \(result.isFinal)")
+                    print("[SpeechService] [Legacy] 收到转写文字 length=\(text.count), isFinal: \(result.isFinal)")
                     self.onTranscriptHandler?(text, result.isFinal)
                 }
             }
