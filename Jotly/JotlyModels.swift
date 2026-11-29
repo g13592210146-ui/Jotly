@@ -2002,8 +2002,21 @@ enum DateFormatting {
         if let date = dateTimeFormatter.date(from: value) {
             return date
         }
+        // Values saved before the POSIX switch may carry a 12-hour AM/PM marker.
+        if let date = legacyDateTimeFormatter.date(from: value) {
+            return date
+        }
         return dayFormatter.date(from: value)
     }
+
+    private static let legacyDateTimeFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "zh_CN")
+        formatter.timeZone = .current
+        formatter.dateFormat = "yyyy-MM-dd HH:mm"
+        return formatter
+    }()
 
     static func badgeString(from date: Date) -> String {
         let formatter = DateFormatter()
