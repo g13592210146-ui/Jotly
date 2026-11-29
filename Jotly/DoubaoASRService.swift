@@ -467,7 +467,7 @@ private final class DoubaoRealtimeASRClient {
             handleIncomingBinaryFrame(data)
         case .string(let text):
             if !text.isEmpty {
-                JotlyLog.speech.info("Doubao received text frame: \(text, privacy: .public)")
+                JotlyLog.speech.info("Doubao received text frame: \(text, privacy: .private)")
             }
         @unknown default:
             break
@@ -573,7 +573,7 @@ private final class DoubaoRealtimeASRClient {
         }
 
         if let message = payload["message"] as? String, !message.isEmpty {
-            JotlyLog.speech.info("Doubao message: \(message, privacy: .public)")
+            JotlyLog.speech.info("Doubao message: \(message, privacy: .private)")
         }
 
         let resultObject: [String: Any]?

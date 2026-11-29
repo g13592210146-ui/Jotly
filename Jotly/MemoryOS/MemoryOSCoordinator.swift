@@ -103,8 +103,9 @@ nonisolated struct MemoryModelClient: Sendable {
     }
 
     private var apiKey: String {
-        UserDefaults.standard.string(forKey: "memory_dashscope_api_key")
-            ?? JotlySecrets.dashScopeAPIKey
+        let override = UserDefaults.standard.string(forKey: "memory_dashscope_api_key")?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return override.isEmpty ? JotlySecrets.dashScopeAPIKey : override
     }
 
     private static func validate(response: URLResponse, data: Data) throws {

@@ -49,11 +49,11 @@ final class ToolDispatcher {
             if let cat = plan.params["category"], case .string(let s) = cat { category = s }
             if let n = plan.params["name"], case .string(let s) = n { name = s }
             if let c = plan.params["count"] {
-                if case .number(let d) = c { count = Int(d) }
+                if case .number(let d) = c { count = Int(exactly: d.rounded(.towardZero)) ?? 1 }
                 else if case .string(let s) = c { count = Int(s) ?? 1 }
             }
 
-            let totalCount = try getCounterTotal(category: category) + count
+            let totalCount = try getCounterTotal(category: category, excludingCardID: card.id) + count
 
             let message = "已记下，这是你本月第 \(totalCount) 杯\(category == "coffee" ? "咖啡" : name)。"
 
@@ -113,7 +113,7 @@ final class ToolDispatcher {
                 await MemoryOSCoordinator.shared.indexMemory(id: persistedMemoryID)
             }
             var metadata = mergedExecutionMetadata(card: executionCard, reminderInfo: nil) ?? [:]
-            metadata["memory_id"] = memoryID
+            metadata["memory_id"] = persistedMemoryID
             return ToolExecutionResult(
                 completionMessage: plan.tool == "record_only" ? "已保存。" : "已记录。",
                 reminderInfo: CardReminderInfo(
@@ -477,7 +477,7 @@ final class ToolDispatcher {
     }
 
     private func compactNumber(_ value: Double) -> String {
-        value.rounded() == value ? String(Int(value)) : String(format: "%.2f", value)
+        Int(exactly: value).map { String($0) } ?? String(format: "%.2f", value)
     }
 
     private func jsonString(_ value: Any) -> String {
@@ -649,10 +649,15 @@ final class ToolDispatcher {
         return updated
     }
 
-    private func getCounterTotal(category: String) throws -> Int {
+    private func getCounterTotal(category: String, excludingCardID: String) throws -> Int {
         let snapshot = try store.load()
+        let calendar = Calendar.current
+        let now = Date()
         let matchingCards = snapshot.cards.filter {
-            $0.type == "counter" && $0.metadata?["category"] == category
+            $0.id != excludingCardID
+                && $0.type == "counter"
+                && $0.metadata?["category"] == category
+                && calendar.isDate($0.createdAt, equalTo: now, toGranularity: .month)
         }
         let total = matchingCards.reduce(0) { sum, card in
             let c = card.metadata?["count"].flatMap { Int($0) } ?? 0

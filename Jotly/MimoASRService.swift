@@ -108,7 +108,7 @@ final class MimoASRService {
             minimumBufferCount: 1,
             onTranscript: { _, _ in }
         )
-        JotlyLog.speech.info("MimoASR 尾段识别结果: \(finalText, privacy: .public)")
+        JotlyLog.speech.info("MimoASR 尾段识别结果: \(finalText, privacy: .private)")
         clearRecordedBuffers()
         return finalText
     }
