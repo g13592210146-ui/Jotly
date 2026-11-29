@@ -49,7 +49,7 @@ final class ToolDispatcher {
             if let cat = plan.params["category"], case .string(let s) = cat { category = s }
             if let n = plan.params["name"], case .string(let s) = n { name = s }
             if let c = plan.params["count"] {
-                if case .number(let d) = c { count = Int(exactly: d.rounded()) ?? 1 }
+                if case .number(let d) = c { count = Int(exactly: d.rounded(.towardZero)) ?? 1 }
                 else if case .string(let s) = c { count = Int(s) ?? 1 }
             }
 
